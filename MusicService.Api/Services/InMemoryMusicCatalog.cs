@@ -22,7 +22,7 @@ namespace MusicService.Api.Services
                 Title = "Song 2",
                 MainArtists = ["Blur"],
                 Genres = ["Rock"],
-                AudioStreamUrl = "data/audio/Позови меня с собой.mp3",
+                AudioStreamUrl = "Позови меня с собой.mp3",
             };
             id = new(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
             _songs[id] = new()
@@ -31,7 +31,7 @@ namespace MusicService.Api.Services
                 Title = "Rapsody",
                 MainArtists = ["Queen"],
                 Genres = ["Rock"],
-                AudioStreamUrl = "data/audio/Три полоски.mp3",
+                AudioStreamUrl = "DeathbyRomy - Teenage Fever Dream - 01-01 FEVER.flac",
             };
         }
 

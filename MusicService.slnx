@@ -1,3 +1,16 @@
 <Solution>
+  <Folder Name="/Infrastructure/">
+    <Project Path="MusicService.InMemoryInfrastructure/MusicService.InMemoryInfrastructure.csproj" Id="2286f79f-6ed7-41b9-936e-0a8b7cc50051" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="MusicService.Domain.Tests/MusicService.DomainTests.csproj" Id="4a3dae3a-9f3a-42f6-80ee-ccf2bb612dff" />
+  </Folder>
+  <Folder Name="/Элементы решения/">
+    <File Path=".gitignore" />
+    <File Path="LICENSE.txt" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="MusicService.Api/MusicService.Api.csproj" />
+  <Project Path="MusicService.Application/MusicService.Application.csproj" Id="dffee549-637b-49c9-9b1a-8375e42884d1" />
+  <Project Path="MusicService.Domain/MusicService.Domain.csproj" />
 </Solution>

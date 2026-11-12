@@ -1,7 +1,10 @@
-﻿using MusicService.Api.Contracts;
+﻿using Microsoft.Extensions.Options;
+using MusicService.Api.Contracts;
 using MusicService.Api.Filters;
 using MusicService.Api.Mappings;
 using MusicService.Api.Models;
+using MusicService.Api.Options;
+using MusicService.Api.Providers;
 using MusicService.Api.Services;
 
 namespace MusicService.Api.Endpoints
@@ -51,14 +54,33 @@ namespace MusicService.Api.Endpoints
             return Results.NoContent();
         }
 
-        private static async Task<IResult> GetSongStream(Guid id, IMusicCatalog catalog, CancellationToken ct, ILogger<Program> logger)
+        private static async Task<IResult> GetSongStream(
+            Guid id,
+            IMusicCatalog catalog,
+            IOptions<AudioStorageOptions> options,
+            MusicFileExtensionContentTypeProvider contentTypeProvider,
+            ILogger<Program> logger,
+            CancellationToken ct)
         {
             var song = await catalog.GetAsync(id, ct);
             if (song is null) return Results.NotFound();
-            var result = Results.Stream(File.OpenRead(song.AudioStreamUrl),
-                                        contentType: "audio/mpeg",
-                                        enableRangeProcessing: true // включает поддержку 206 Partial Content
-);
+            var path = Path.GetFullPath(Path.Combine(options.Value.BasePath, song.AudioStreamUrl));
+            if (!File.Exists(path))
+            {
+                logger.LogError("Song {SongId} audiofile '{FilePath}' not found.", id, path);
+                return Results.NotFound();
+            }
+            if (!contentTypeProvider.TryGetContentType(Path.GetExtension(path), out string? contentType))
+            {
+                logger.LogError("Song {SongId} audiofile '{FilePath}' is unsupported.", id, path);
+                return Results.Problem(detail: "Audio file has unsupported extension.",
+                                       statusCode: StatusCodes.Status500InternalServerError,
+                                       title: "Track is currently unavailable.",
+                                       type: "https://music-service/errors/unsupported-audio-format");
+            }
+            var result = Results.File(path,
+                                      contentType: contentType,
+                                      enableRangeProcessing: true); // включает поддержку 206 Partial Content
             return result;
         }
     }

@@ -19,7 +19,7 @@ Content-Type: application/json
 {
   "title": "My New Song",
   "mainArtists": ["Me"],
-  "audioStreamUrl": "https://example.com/me.mp3"
+  "audioStreamUrl": "Позови меня с собой.txt"
 }
 
 ### Добавить новую песню (json сломан)

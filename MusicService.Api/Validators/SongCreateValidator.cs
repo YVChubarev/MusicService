@@ -16,11 +16,6 @@ namespace MusicService.Api.Validators
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Title is required.")
                 .MaximumLength(200).WithMessage("Title is long.");
-
-            RuleFor(x => x.AudioStreamUrl)
-                .NotEmpty().WithMessage("AudioStreamUrl is required.")
-                .Must(uri => Uri.TryCreate(uri, UriKind.Absolute, out _))
-                .WithMessage("AudioStreamUrl must be a valid absolute URL.");
         }
     }
 }
